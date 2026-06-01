@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — MAJ Promoteur Majuscule</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #0d2340; --navy-light: #1a3a5c;
+    --gold: #c9960c; --gold-light: #e8b832; --gold-pale: #f5e9c8;
+    --sand: #f2ead8; --white: #fdfaf5; --text: #1a1a2e; --muted: #6b7280;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Barlow',sans-serif; background:var(--white); color:var(--text); overflow-x:hidden; }
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1rem 3rem;
+    background:rgba(13,35,64,0.97);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(201,150,12,0.3);
+  }
+  .nav-logo { display:flex; align-items:center; gap:0.75rem; }
+  .nav-logo img { height:46px; width:46px; object-fit:contain; }
+  .nav-brand { font-family:'Barlow Condensed',sans-serif; color:var(--white); font-size:1.05rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; line-height:1.2; }
+  .nav-brand span { display:block; font-size:0.62rem; color:var(--gold-light); font-weight:400; letter-spacing:0.2em; }
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; transition:color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color:var(--gold-light); }
+  .nav-cta { background:var(--gold) !important; color:var(--navy) !important; padding:0.45rem 1.1rem !important; font-weight:700 !important; }
+  .nav-burger { display:none; background:none; border:none; color:white; font-size:1.4rem; cursor:pointer; }
+  @media(max-width:800px){
+    nav { padding:1rem 1.5rem; }
+    .nav-burger { display:block; }
+    .nav-links { display:none; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:var(--navy); padding:1.5rem 2rem; gap:1.2rem; }
+    .nav-links.open { display:flex; }
+  }
+
+  footer {
+    background:#070f1a; padding:2.5rem 5rem;
+    display:flex; align-items:center; justify-content:space-between;
+    border-top:1px solid rgba(201,150,12,0.2);
+  }
+  .footer-copy { font-size:0.75rem; color:rgba(255,255,255,0.3); letter-spacing:0.05em; }
+  .footer-links { display:flex; gap:2rem; }
+  .footer-links a { font-size:0.75rem; color:rgba(255,255,255,0.35); text-decoration:none; letter-spacing:0.08em; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold-light); }
+  @media(max-width:800px){ footer { flex-direction:column; gap:1rem; padding:2rem; text-align:center; } }
+
+  .section-label {
+    font-family:'Barlow Condensed',sans-serif; font-size:0.7rem;
+    letter-spacing:0.3em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:1.2rem; display:flex; align-items:center; gap:0.75rem;
+  }
+  .section-label::after { content:''; flex:1; height:1px; background:rgba(201,150,12,0.25); }
+  .btn-primary {
+    background:var(--gold); color:var(--navy);
+    padding:0.85rem 2rem; font-family:'Barlow Condensed',sans-serif;
+    font-size:0.85rem; font-weight:700; letter-spacing:0.15em;
+    text-transform:uppercase; text-decoration:none;
+    border:none; cursor:pointer; display:inline-block;
+    transition:background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-1px); }
+
+
+/* PAGE HEADER */
+.page-header {
+  background:var(--navy);
+  padding:9rem 5rem 4rem;
+}
+.page-header h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,4vw,4rem);
+  font-weight:300; color:var(--white); line-height:1.1;
+}
+.page-header h1 em { font-style:italic; color:var(--gold-light); }
+.page-header p { color:rgba(255,255,255,0.5); margin-top:0.75rem; font-size:0.95rem; font-weight:300; }
+
+/* CONTACT SECTION */
+.contact-section {
+  background:var(--white);
+  padding:5rem;
+  display:grid;
+  grid-template-columns:1fr 1.4fr;
+  gap:5rem;
+  align-items:start;
+}
+@media(max-width:900px){
+  .contact-section { grid-template-columns:1fr; padding:3rem 2rem; gap:3rem; }
+  .page-header { padding:7rem 2rem 3rem; }
+}
+
+/* Infos colonne gauche */
+.contact-info h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem; font-weight:300; color:var(--navy);
+  line-height:1.2; margin-bottom:1.5rem;
+}
+.contact-info h2 em { color:var(--gold); font-style:italic; }
+.contact-info p {
+  color:var(--muted); line-height:1.8; font-size:0.9rem;
+  font-weight:300; margin-bottom:2rem;
+}
+
+.info-block {
+  margin-bottom:1.5rem;
+  padding-bottom:1.5rem;
+  border-bottom:1px solid rgba(13,35,64,0.07);
+}
+.info-block:last-child { border-bottom:none; margin-bottom:0; }
+.info-label {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.4rem;
+}
+.info-value {
+  font-size:0.95rem; color:var(--navy); font-weight:500; line-height:1.5;
+}
+.info-sub {
+  font-size:0.8rem; color:var(--muted); font-weight:300; margin-top:0.15rem;
+}
+
+/* Engagements */
+.engagements {
+  background:var(--sand);
+  padding:1.5rem;
+  margin-top:2rem;
+}
+.engagements-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--navy); margin-bottom:1rem;
+}
+.engagement-item {
+  display:flex; align-items:flex-start; gap:0.75rem;
+  margin-bottom:0.75rem; font-size:0.82rem; color:var(--muted); line-height:1.5;
+}
+.engagement-item svg { flex-shrink:0; margin-top:1px; }
+
+/* Formulaire */
+.contact-form-wrap {
+  background:var(--navy);
+  padding:3rem;
+}
+.contact-form-wrap h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem; font-weight:300; color:var(--white);
+  margin-bottom:0.5rem;
+}
+.contact-form-wrap h3 em { color:var(--gold-light); font-style:italic; }
+.contact-form-wrap p {
+  color:rgba(255,255,255,0.45); font-size:0.82rem; font-weight:300;
+  margin-bottom:2rem; line-height:1.6;
+}
+.form-grid { display:grid; gap:1rem; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media(max-width:600px){ .form-row { grid-template-columns:1fr; } }
+
+.form-group { display:flex; flex-direction:column; gap:0.35rem; }
+.form-label {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:rgba(255,255,255,0.4);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  color:var(--white);
+  padding:0.85rem 1rem;
+  font-family:'Barlow',sans-serif; font-size:0.85rem;
+  outline:none; width:100%;
+  transition:border-color 0.2s;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color:rgba(255,255,255,0.25); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color:var(--gold); }
+.form-group select option { background:var(--navy); }
+.form-group textarea { height:130px; resize:vertical; }
+
+.form-check {
+  display:flex; align-items:flex-start; gap:0.75rem;
+  margin-top:0.5rem;
+}
+.form-check input { width:auto; margin-top:3px; flex-shrink:0; }
+.form-check label {
+  font-size:0.75rem; color:rgba(255,255,255,0.35); line-height:1.5; font-weight:300;
+}
+.form-submit { margin-top:1rem; }
+.form-submit button {
+  width:100%;
+  background:var(--gold); color:var(--navy);
+  padding:1rem; border:none; cursor:pointer;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.9rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+  transition:background 0.2s;
+}
+.form-submit button:hover { background:var(--gold-light); }
+
+/* Carte zone intervention */
+.zone-section {
+  background:var(--navy);
+  padding:4rem 5rem;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4rem; align-items:center;
+}
+@media(max-width:900px){ .zone-section { grid-template-columns:1fr; padding:3rem 2rem; } }
+.zone-content h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem; font-weight:300; color:var(--white); margin-bottom:1rem;
+}
+.zone-content h2 em { color:var(--gold-light); font-style:italic; }
+.zone-content p { color:rgba(255,255,255,0.5); font-size:0.88rem; line-height:1.8; font-weight:300; }
+.dept-list {
+  display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.5rem;
+}
+.dept-badge {
+  background:rgba(201,150,12,0.12);
+  border:1px solid rgba(201,150,12,0.3);
+  color:var(--gold-light);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase;
+  padding:0.35rem 0.8rem;
+}
+.zone-map {
+  background:#0a1929;
+  border:1px solid rgba(74,159,212,0.15);
+  padding:2rem;
+  display:flex; align-items:center; justify-content:center;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <img src="data:image/png;base64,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" alt="MAJ Promoteur">
+    <div class="nav-brand">MAJ<span>Promoteur Majuscule</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="index.html#projets">Nos projets</a></li>
+    <li><a href="blog.html">Actualités</a></li>
+    <li><a href="contact.html" class="nav-cta">Nous contacter</a></li>
+  </ul>
+  <button class="nav-burger" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+</nav>
+
+<div class="page-header">
+  <div class="section-label">Parlons de votre bien</div>
+  <h1>Nous <em>contacter</em></h1>
+  <p>Une réponse sous 48h. Une étude gratuite et sans engagement.</p>
+</div>
+
+<section class="contact-section">
+
+  <!-- Colonne gauche : infos -->
+  <div class="contact-info">
+    <h2>Votre terrain nous <em>intéresse.</em></h2>
+    <p>Que vous soyez propriétaire d'un terrain à bâtir, d'un bien hérité ou d'une friche à valoriser, notre équipe étudie gratuitement votre situation et vous propose une estimation juste.</p>
+
+    <div class="info-block">
+      <div class="info-label">Siège social</div>
+      <div class="info-value">MAJ Promoteur Majuscule</div>
+      <div class="info-sub">Narbonne, Aude (11)</div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Téléphone</div>
+      <div class="info-value">+33 (0)X XX XX XX XX</div>
+      <div class="info-sub">Du lundi au vendredi, 9h–18h</div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Email</div>
+      <div class="info-value">contact@maj-promoteur.fr</div>
+      <div class="info-sub">Réponse sous 48h ouvrées</div>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Zone d'intervention</div>
+      <div class="info-value">Aude · Hérault · Gard · Pyrénées-Orientales</div>
+    </div>
+
+    <div class="engagements">
+      <div class="engagements-title">Nos engagements</div>
+      <div class="engagement-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9960c" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Étude foncière gratuite et sans engagement
+      </div>
+      <div class="engagement-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9960c" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Confidentialité totale de votre démarche
+      </div>
+      <div class="engagement-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9960c" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Offre d'achat ferme sous 3 semaines
+      </div>
+      <div class="engagement-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9960c" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Accompagnement de A à Z jusqu'à la signature
+      </div>
+    </div>
+  </div>
+
+  <!-- Colonne droite : formulaire -->
+  <div class="contact-form-wrap">
+    <h3>Votre <em>demande</em></h3>
+    <p>Décrivez-nous votre bien en quelques mots. Nous vous recontactons rapidement pour une première analyse.</p>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Prénom</label>
+          <input type="text" placeholder="Votre prénom">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nom</label>
+          <input type="text" placeholder="Votre nom">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Téléphone</label>
+          <input type="tel" placeholder="06 XX XX XX XX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" placeholder="vous@exemple.fr">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type de bien</label>
+        <select>
+          <option value="" disabled selected>Sélectionnez une option</option>
+          <option>Terrain constructible nu</option>
+          <option>Terrain agricole / friche</option>
+          <option>Bien bâti avec terrain</option>
+          <option>Bien en indivision / héritage</option>
+          <option>Foncier collectivité</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Commune</label>
+          <input type="text" placeholder="Ex : Fabrezan">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Surface approximative</label>
+          <input type="text" placeholder="Ex : 1 500 m²">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea placeholder="Décrivez brièvement votre bien et votre projet (facultatif)"></textarea>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="rgpd">
+        <label for="rgpd">J'accepte que MAJ Promoteur conserve mes coordonnées pour traiter ma demande, conformément à sa politique de confidentialité. Ces données ne seront jamais cédées à des tiers.</label>
+      </div>
+      <div class="form-submit">
+        <button type="submit">Envoyer ma demande</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Zone intervention -->
+<section class="zone-section">
+  <div class="zone-content">
+    <div class="section-label" style="color:var(--gold);">Périmètre d'action</div>
+    <h2>Nous intervenons dans tout le <em>Languedoc</em></h2>
+    <p>Basés à Narbonne, nous couvrons principalement l'Aude et les départements limitrophes. Notre connaissance des PLU locaux et du tissu économique régional nous permet d'agir vite et efficacement.</p>
+    <div class="dept-list">
+      <span class="dept-badge">Aude (11)</span>
+      <span class="dept-badge">Hérault (34)</span>
+      <span class="dept-badge">Gard (30)</span>
+      <span class="dept-badge">Pyrénées-Or. (66)</span>
+      <span class="dept-badge">Ariège (09)</span>
+    </div>
+  </div>
+  <div class="zone-map">
+    <svg viewBox="0 0 300 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="mg" width="15" height="15" patternUnits="userSpaceOnUse">
+          <path d="M15 0L0 0 0 15" fill="none" stroke="rgba(74,159,212,0.07)" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="300" height="260" fill="url(#mg)"/>
+      <!-- Contour Aude simplifié -->
+      <path d="M55,45 L230,45 L248,85 L255,140 L228,205 L185,240 L128,248 L72,222 L45,175 L38,118 Z"
+            stroke="#4a9fd4" stroke-width="1.2" fill="rgba(201,150,12,0.06)" stroke-dasharray="4,2"/>
+      <!-- Point Narbonne -->
+      <circle cx="158" cy="195" r="7" fill="#c9960c"/>
+      <circle cx="158" cy="195" r="14" fill="none" stroke="#c9960c" stroke-width="0.8" opacity="0.5"/>
+      <circle cx="158" cy="195" r="22" fill="none" stroke="#c9960c" stroke-width="0.4" opacity="0.25"/>
+      <text x="158" y="220" fill="#c9960c" font-size="9" text-anchor="middle" font-family="monospace" letter-spacing="1">NARBONNE</text>
+      <!-- Autres villes -->
+      <circle cx="112" cy="138" r="2.5" fill="#4a9fd4" opacity="0.6"/>
+      <text x="112" y="131" fill="#4a9fd4" font-size="6.5" text-anchor="middle" font-family="monospace" opacity="0.6">CARCASSONNE</text>
+      <circle cx="90" cy="72" r="2" fill="#4a9fd4" opacity="0.4"/>
+      <text x="90" y="66" fill="#4a9fd4" font-size="5.5" text-anchor="middle" font-family="monospace" opacity="0.4">CASTELNAUDARY</text>
+      <!-- Rayon -->
+      <circle cx="158" cy="195" r="75" fill="none" stroke="rgba(201,150,12,0.15)" stroke-width="1" stroke-dasharray="5,4"/>
+      <text x="220" y="140" fill="rgba(201,150,12,0.4)" font-size="6.5" font-family="monospace">Zone</text>
+      <text x="220" y="149" fill="rgba(201,150,12,0.4)" font-size="6.5" font-family="monospace">d'action</text>
+      <text x="150" y="255" fill="rgba(255,255,255,0.15)" font-size="7" text-anchor="middle" font-family="monospace">AUDE (11) — Schéma indicatif</text>
+    </svg>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <div style="color:rgba(255,255,255,0.5);font-size:0.8rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.1em;">
+      MAJ Promoteur Majuscule · Narbonne, Aude
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 MAJ Promoteur — Maquette de présentation</div>
+  <div class="footer-links">
+    <a href="index.html">Accueil</a>
+    <a href="blog.html">Actualités</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
